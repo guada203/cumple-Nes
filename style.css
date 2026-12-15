@@ -1,0 +1,1194 @@
+:root {
+  /* Boca Juniors palette */
+  --blue-950: #06163a;
+  --blue-900: #0b2a66;
+  --blue-800: #103a85;
+  --blue-700: #164a9e;
+  --gold-500: #f5c400;
+  --gold-400: #ffcc00;
+  --gold-300: #ffd84d;
+  --white: #ffffff;
+  --cream: #fff9e6;
+  --ink: #0a1630;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --radius: 20px;
+  --ticket-edge: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  color: var(--white);
+  background-color: #020a1a;
+  overflow-x: hidden;
+}
+
+/* Photo collage background (uses the invitation photos). */
+.bg-collage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #163a7a;
+}
+
+.bg-collage-grid {
+  position: absolute;
+  inset: -2% -2%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  opacity: 0.82;
+  filter: saturate(0.95) brightness(1) blur(0px);
+  transform: scale(1.03);
+}
+
+.bg-photo {
+  display: block;
+  min-height: 28vh;
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+  border-radius: 6px;
+}
+
+/* Light blue/gold tint overlay: keeps the ticket readable while letting photos show through. */
+.bg-collage-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 900px 500px at 10% -10%, rgba(245, 196, 0, 0.10), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 90% 10%, rgba(245, 196, 0, 0.06), transparent 60%),
+    linear-gradient(180deg, rgba(10, 38, 90, 0.18) 0%, rgba(8, 30, 72, 0.30) 45%, rgba(6, 22, 58, 0.42) 100%);
+}
+
+/* Subtle pitch lines over the collage */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 30%, transparent 100%);
+}
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Top banner */
+.top-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  opacity: 0.95;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.top-banner .line {
+  flex: 1;
+  max-width: 180px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+}
+
+.top-banner .ball {
+  font-size: 1rem;
+  filter: grayscale(0.1);
+}
+
+/* Ticket wrapper */
+.ticket {
+  position: relative;
+  background: linear-gradient(180deg, var(--blue-900) 0%, #082252 100%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(245, 196, 0, 0.25);
+  overflow: visible;
+  animation: riseIn 0.8s ease-out both;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gold frame */
+.ticket::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px solid rgba(245, 196, 0, 0.55);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Inner subtle stripe */
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(220px, 30%);
+  height: 100%;
+  background: linear-gradient(180deg, rgba(245,196,0,0.07) 0%, rgba(245,196,0,0.02) 50%, rgba(245,196,0,0.07) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Perforation notches */
+.notch {
+  position: absolute;
+  width: calc(var(--ticket-edge) * 2);
+  height: calc(var(--ticket-edge) * 2);
+  background: #04102b;
+  border-radius: 50%;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 5;
+  box-shadow: inset 0 0 0 2px rgba(245, 196, 0, 0.25);
+}
+.notch-left { left: calc(var(--ticket-edge) * -1); }
+.notch-right { right: calc(var(--ticket-edge) * -1); }
+
+.ticket-inner {
+  position: relative;
+  z-index: 3;
+  padding: 28px 28px 24px;
+}
+
+/* Header strip */
+.ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 10px 18px;
+  border-bottom: 2px dashed rgba(245, 196, 0, 0.45);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.club-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.crest {
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.crest-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.club-name {
+  line-height: 1.1;
+}
+
+.club-name .overline {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 4px;
+}
+
+.club-name .main {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.ticket-meta-top {
+  text-align: right;
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+}
+
+.ticket-meta-top .label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 2px;
+}
+
+.ticket-meta-top .value {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Hero layout */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: stretch;
+  padding: 6px 10px 10px;
+}
+
+.hero-main {
+  padding: 10px 0;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 14px;
+}
+
+.kicker::before,
+.kicker::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--gold-500);
+}
+.kicker::after { display: none; }
+
+.headline {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2.2rem, 6.5vw, 4.6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+  max-width: 900px;
+}
+
+.headline .highlight {
+  color: var(--gold-400);
+  display: inline-block;
+}
+
+.subheadline {
+  margin: 18px 0 0;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.88);
+  font-weight: 400;
+}
+
+.subheadline strong {
+  color: var(--gold-300);
+  font-weight: 600;
+}
+
+/* Jersey number block */
+.jersey {
+  position: relative;
+  background:
+    linear-gradient(180deg, #113b8f 0%, #0b2a66 40%, #0b2a66 60%, #113b8f 100%);
+  border: 3px solid var(--gold-500);
+  border-radius: 16px;
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.06), 0 10px 30px rgba(0,0,0,0.25);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Horizontal chest stripe like Boca jersey */
+.jersey::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 34%;
+  background: var(--gold-500);
+  z-index: 0;
+  box-shadow: 0 0 0 2px rgba(255, 210, 60, 0.3);
+}
+
+.jersey-label {
+  position: relative;
+  z-index: 1;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-bottom: 6px;
+  background: rgba(11, 42, 102, 0.85);
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(245,196,0,0.35);
+}
+
+.jersey-number {
+  position: relative;
+  z-index: 1;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(8rem, 18vw, 12rem);
+  line-height: 0.82;
+  color: var(--blue-900);
+  text-shadow:
+    2px 2px 0 rgba(255,255,255,0.15),
+    0 6px 18px rgba(0,0,0,0.2);
+  margin: 10px 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.jersey-name {
+  position: relative;
+  z-index: 1;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  background: rgba(11, 42, 102, 0.9);
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(245,196,0,0.35);
+  margin-top: 8px;
+}
+
+/* Perforation divider */
+.perforation {
+  position: relative;
+  margin: 26px 0;
+  height: 2px;
+  padding: 0 10px;
+}
+
+.perforation::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  border-top: 3px dashed rgba(245, 196, 0, 0.5);
+}
+
+/* Match details grid */
+.details-section {
+  padding: 0 10px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(245,196,0,0.6), transparent);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.detail-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(245, 196, 0, 0.28);
+  border-radius: 10px;
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+
+.detail-card .label {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.68);
+  margin-bottom: 8px;
+}
+
+.detail-card .value {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.detail-card .value.gold {
+  color: var(--gold-400);
+}
+
+.detail-card .hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.6);
+  font-style: italic;
+}
+
+/* Map/location link */
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  text-decoration: none;
+  border: 1px solid rgba(245, 196, 0, 0.55);
+  border-radius: 6px;
+  background: rgba(245, 196, 0, 0.08);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.map-link:hover {
+  background: rgba(245, 196, 0, 0.18);
+  color: var(--gold-300);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.map-link:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.map-link-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Stub row (puerta/asiento) */
+.stub-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.stub-card {
+  background: linear-gradient(180deg, rgba(245,196,0,0.14), rgba(245,196,0,0.06));
+  border: 1px solid rgba(245, 196, 0, 0.45);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.stub-card .label {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 6px;
+}
+
+.stub-card .value {
+  display: block;
+  font-family: "Anton", sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--gold-400);
+  letter-spacing: 0.04em;
+}
+
+.stub-card.wide {
+  grid-column: span 2;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stub-card.wide .value {
+  font-family: "Oswald", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.stub-card.wide .value-wrap {
+  text-align: right;
+}
+
+/* Countdown */
+.countdown-section {
+  padding: 6px 10px 0;
+  margin-top: 28px;
+}
+
+.countdown-wrap {
+  background: linear-gradient(180deg, rgba(6, 22, 58, 0.8), rgba(6, 22, 58, 0.4));
+  border: 1px solid rgba(245, 196, 0, 0.35);
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.countdown-title {
+  margin: 0 0 18px;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.countdown-title .whistle {
+  margin-right: 8px;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.time-box {
+  background: linear-gradient(180deg, #0f3a86, #0a2a63);
+  border: 2px solid rgba(245, 196, 0, 0.55);
+  border-radius: 10px;
+  padding: 16px 8px 14px;
+  min-width: 0;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.time-box .num {
+  display: block;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-box .unit {
+  display: block;
+  margin-top: 8px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.countdown-message {
+  margin: 18px 0 0;
+  min-height: 1.4em;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: #fff3b0;
+}
+
+.countdown-message.live {
+  color: var(--gold-400);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.88; }
+}
+
+/* Photos */
+.photos-section {
+  padding: 0 10px;
+  margin-top: 30px;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  justify-content: center;
+  gap: 14px;
+  align-items: start;
+}
+
+.photo-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  position: relative;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+/* Object-position helpers: tweak per photo if a face is cropped. */
+.photo-frame img.pos-top { object-position: center 18%; }
+.photo-frame img.pos-center { object-position: center center; }
+.photo-frame img.pos-bottom { object-position: center 75%; }
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: rgba(255,255,255,0.9);
+  background: linear-gradient(135deg, rgba(18, 58, 132, 0.45) 0%, rgba(10, 37, 87, 0.45) 100%);
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.photo-placeholder .icon {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(245, 196, 0, 0.15);
+  border: 2px solid rgba(245, 196, 0, 0.5);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.photo-placeholder .ph-title {
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.photo-placeholder .ph-note {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.45;
+  max-width: 240px;
+}
+
+.photo-caption {
+  margin: 14px 0 2px;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.photo-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.82);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Gallery (all remaining photos) */
+.gallery-intro {
+  margin: 24px 0 14px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.gallery-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 40px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.gallery-grid .photo-card {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  width: 140px;
+}
+
+.gallery-grid .photo-frame {
+  aspect-ratio: auto;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  overflow: visible;
+}
+
+.gallery-grid .photo-frame img {
+  width: 140px;
+  height: 180px;
+  object-fit: contain;
+}
+
+/* RSVP */
+.rsvp-section {
+  padding: 0 10px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.rsvp-box {
+  background: linear-gradient(180deg, rgba(245,196,0,0.1), rgba(245,196,0,0.03));
+  border: 1px solid rgba(245, 196, 0, 0.4);
+  border-radius: 14px;
+  padding: 28px 24px;
+}
+
+.rsvp-title {
+  margin: 0 0 8px;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.rsvp-text {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.82);
+}
+
+.btn-rsvp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: linear-gradient(180deg, var(--gold-400) 0%, #e6b800 100%);
+  color: #0b1e44;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 2px solid #ffe06a;
+  box-shadow: 0 8px 20px rgba(245, 196, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-rsvp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(245, 196, 0, 0.35);
+  filter: brightness(1.03);
+}
+
+.btn-rsvp:active {
+  transform: translateY(0);
+}
+
+.btn-rsvp:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+.btn-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.rsvp-important {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #fff6c7;
+  background: rgba(245, 196, 0, 0.12);
+  border: 1px solid rgba(245, 196, 0, 0.45);
+  border-radius: 8px;
+}
+
+.rsvp-important strong {
+  color: var(--gold-400);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rsvp-note {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.58);
+}
+
+/* Footer */
+.ticket-footer {
+  margin-top: 28px;
+  padding: 20px 10px 6px;
+  border-top: 2px dashed rgba(245, 196, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-dress {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin: 0;
+}
+
+.footer-right {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin: 0;
+  text-align: right;
+}
+
+.barcode {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 38px;
+  margin-top: 16px;
+  opacity: 0.55;
+  padding: 0 10px;
+}
+
+.barcode span {
+  display: block;
+  background: rgba(255,255,255,0.85);
+  height: 100%;
+  border-radius: 1px;
+}
+
+.barcode .thin { width: 2px; }
+.barcode .med { width: 4px; }
+.barcode .thick { width: 7px; }
+.barcode .short { height: 70%; }
+
+.bottom-note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.7);
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .jersey {
+    min-height: 240px;
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stub-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stub-card.wide {
+    grid-column: span 2;
+  }
+
+  .gallery-grid {
+    gap: 24px;
+  }
+
+  .bg-collage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .page {
+    width: min(1120px, calc(100% - 24px));
+    padding: 18px 0 28px;
+  }
+
+  .ticket-inner {
+    padding: 20px 16px 18px;
+  }
+
+  .ticket-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ticket-meta-top {
+    text-align: left;
+  }
+
+  .notch {
+    width: 28px;
+    height: 28px;
+    top: auto;
+    bottom: 320px;
+  }
+  .notch-left { left: -14px; }
+  .notch-right { right: -14px; }
+
+  .headline {
+    font-size: clamp(2.2rem, 10vw, 3.6rem);
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stub-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stub-card.wide {
+    grid-column: span 2;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stub-card.wide .value-wrap {
+    text-align: left;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .photos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-grid {
+    gap: 20px;
+  }
+  .gallery-grid .photo-card,
+  .gallery-grid .photo-frame img {
+    width: 130px;
+  }
+  .gallery-grid .photo-frame img {
+    height: 170px;
+  }
+
+  .btn-rsvp {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 20px;
+  }
+
+  .ticket-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-right {
+    text-align: left;
+  }
+}
+
+@media (max-width: 400px) {
+  .top-banner {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+  .gallery-grid {
+    gap: 16px;
+  }
+  .gallery-grid .photo-card,
+  .gallery-grid .photo-frame img {
+    width: 120px;
+  }
+  .gallery-grid .photo-frame img {
+    height: 160px;
+  }
+  .bg-collage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    opacity: 0.78;
+    filter: saturate(0.95) blur(0px);
+  }
+  .club-mark {
+    gap: 10px;
+  }
+  .crest {
+    width: 50px;
+    height: 50px;
+  }
+  .stub-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stub-card .value {
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

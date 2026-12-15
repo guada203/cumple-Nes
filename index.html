@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Invitaci&oacute;n al cumplea&ntilde;os de 18 de N&eacute;stor. &iexcl;Sumate a la celebraci&oacute;n!"
+    />
+    <title>&iexcl;Se juega el cumple de N&eacute;stor! | 18</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!--
+    Available photos (img/):
+    1_egresado.png
+    2_remera_negra.png
+    3_camiseta.png
+    4_agachadito.png
+    5_gorro_celeste.png
+    6_gorro_blanco.png
+    7_mamadera.png
+    You can swap any photo by changing the corresponding <img> src.
+  -->
+
+    <div class="bg-collage" aria-hidden="true">
+      <div class="bg-collage-grid">
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/1_egresado.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/2_remera_negra.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/3_camiseta.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/4_agachadito.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/5_gorro_celeste.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/6_gorro_blanco.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/7_mamadera.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+        <span
+          class="bg-photo"
+          style="
+            --bg: url(&quot;img/1_egresado.png&quot;);
+            background-image: var(--bg);
+          "
+        ></span>
+      </div>
+      <div class="bg-collage-overlay"></div>
+    </div>
+
+    <div class="page">
+      <div class="top-banner" aria-hidden="true">
+        <span class="line"></span>
+        <span class="ball">&#9917;</span>
+        <span>Invitaci&oacute;n oficial</span>
+        <span class="ball">&#9917;</span>
+        <span class="line"></span>
+      </div>
+
+      <main class="ticket" aria-label="Invitaci&oacute;n de cumplea&ntilde;os">
+        <span class="notch notch-left" aria-hidden="true"></span>
+        <span class="notch notch-right" aria-hidden="true"></span>
+
+        <div class="ticket-inner">
+          <header class="ticket-header">
+            <div class="club-mark">
+              <div class="crest" aria-hidden="true">
+                <img
+                  src="img/logo.png"
+                  alt="Logo Boca Juniors"
+                  class="crest-logo"
+                />
+              </div>
+              <div class="club-name">
+                <span class="overline">Club Atl&eacute;tico</span>
+                <span class="main">Cumple de N&eacute;stor</span>
+              </div>
+            </div>
+            <div class="ticket-meta-top">
+              <span class="label">Edici&oacute;n especial</span>
+              <span class="value">Temporada 18</span>
+            </div>
+          </header>
+
+          <section class="hero" aria-labelledby="headline">
+            <div class="hero-main">
+              <p class="kicker">Partido oficial</p>
+              <h1 class="headline" id="headline">
+                &iexcl;Se juega el cumple de
+                <span class="highlight">N&eacute;stor!</span>
+              </h1>
+              <p class="subheadline">
+                Un festejo de primera &bull;
+                <strong>Edici&oacute;n de los 18</strong>
+              </p>
+            </div>
+
+            <div
+              class="jersey"
+              aria-label="Camiseta n&uacute;mero 18 de N&eacute;stor"
+            >
+              <span class="jersey-label">Camiseta oficial</span>
+              <span class="jersey-number">18</span>
+              <span class="jersey-name">N&Eacute;STOR</span>
+            </div>
+          </section>
+
+          <div class="perforation" aria-hidden="true"></div>
+
+          <section class="details-section" aria-labelledby="detalles-title">
+            <h2 class="section-title" id="detalles-title">
+              Detalles del cumple
+            </h2>
+
+            <div class="details-grid">
+              <article class="detail-card">
+                <span class="label">Fecha</span>
+                <span class="value gold" id="display-date"
+                  >Domingo 20 de Diciembre</span
+                >
+              </article>
+
+              <article class="detail-card">
+                <span class="label">Hora</span>
+                <span class="value" id="display-time-start">11:00 hs</span>
+                <span class="hint">Pitazo inicial</span>
+              </article>
+
+              <article class="detail-card">
+                <span class="label">Hora</span>
+                <span class="value" id="display-time-end">19:00 hs</span>
+                <span class="hint">Pitazo final</span>
+              </article>
+
+              <article class="detail-card">
+                <span class="label">Direcci&oacute;n / Lugar</span>
+
+                <a
+                  class="map-link"
+                  id="map-link"
+                  href="https://maps.app.goo.gl/sCgd6UFWBuJs7whPA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="map-link-icon" aria-hidden="true"
+                    >&#128205;</span
+                  >
+                  <span>Ver ubicaci&oacute;n en el mapa</span>
+                </a>
+              </article>
+            </div>
+
+            <div class="stub-row">
+              <div class="stub-card wide">
+                <span class="label">Tipo de entrada</span>
+                <div class="value-wrap">
+                  <span class="value">Entrada general</span>
+                </div>
+              </div>
+              <div class="stub-card">
+                <span class="label">Puerta</span>
+                <span class="value" id="display-gate">12</span>
+              </div>
+              <div class="stub-card">
+                <span class="label">Asiento</span>
+                <span class="value" id="display-seat">18</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="countdown-section" aria-labelledby="countdown-title">
+            <div class="countdown-wrap">
+              <p class="countdown-title" id="countdown-title">
+                <span class="whistle" aria-hidden="true">&#128227;</span>Cuenta
+                regresiva para el pitazo inicial
+              </p>
+              <div
+                class="countdown"
+                id="countdown"
+                aria-label="Cuenta regresiva para el evento"
+              >
+                <div class="time-box">
+                  <span class="num" id="days">00</span>
+                  <span class="unit">D&iacute;as</span>
+                </div>
+                <div class="time-box">
+                  <span class="num" id="hours">00</span>
+                  <span class="unit">Horas</span>
+                </div>
+                <div class="time-box">
+                  <span class="num" id="minutes">00</span>
+                  <span class="unit">Minutos</span>
+                </div>
+                <div class="time-box">
+                  <span class="num" id="seconds">00</span>
+                  <span class="unit">Segundos</span>
+                </div>
+              </div>
+              <p
+                class="countdown-message"
+                id="countdown-message"
+                aria-live="polite"
+              ></p>
+            </div>
+          </section>
+
+          <section class="photos-section" aria-labelledby="fotos-title">
+            <h2 class="section-title" id="fotos-title">El jugador</h2>
+
+            <div class="featured-grid">
+              <article class="photo-card">
+                <div class="photo-frame">
+                  <div class="photo-placeholder" id="placeholder-chico">
+                    <div class="icon" aria-hidden="true">👶</div>
+                    <span class="ph-title">Foto de chiquito</span>
+                    <span class="ph-note"
+                      >Agregá la foto en
+                      <strong>img/7_mamadera.png</strong></span
+                    >
+                  </div>
+                  <img
+                    src="img/7_mamadera.png"
+                    alt="Néstor de chiquito"
+                    class="pos-top"
+                    loading="lazy"
+                    onload="
+                      this.style.opacity = '1';
+                      document.getElementById(
+                        'placeholder-chico',
+                      ).style.display = 'none';
+                    "
+                    onerror="
+                      this.style.display = 'none';
+                      document.getElementById(
+                        'placeholder-chico',
+                      ).style.display = 'flex';
+                    "
+                    style="opacity: 0; transition: opacity 0.3s ease"
+                  />
+                </div>
+                <p class="photo-caption">De chiquito</p>
+                <p class="photo-sub">Promesa de la cantera</p>
+              </article>
+
+              <article class="photo-card">
+                <div class="photo-frame">
+                  <div class="photo-placeholder" id="placeholder-grande">
+                    <div class="icon" aria-hidden="true">⚽</div>
+                    <span class="ph-title">Foto actual</span>
+                    <span class="ph-note"
+                      >Agregá la foto en
+                      <strong>img/1_egresado.png</strong></span
+                    >
+                  </div>
+                  <img
+                    src="img/1_egresado.png"
+                    alt="Néstor, el crack de hoy"
+                    class="pos-top"
+                    loading="lazy"
+                    onload="
+                      this.style.opacity = '1';
+                      document.getElementById(
+                        'placeholder-grande',
+                      ).style.display = 'none';
+                    "
+                    onerror="
+                      this.style.display = 'none';
+                      document.getElementById(
+                        'placeholder-grande',
+                      ).style.display = 'flex';
+                    "
+                    style="opacity: 0; transition: opacity 0.3s ease"
+                  />
+                </div>
+                <p class="photo-caption">El crack de hoy</p>
+                <p class="photo-sub">Llegando a los 18 con toda</p>
+              </article>
+            </div>
+
+            <p class="gallery-intro">M&aacute;s fotos del crack</p>
+
+            <div class="photos-grid gallery-grid">
+              <figure class="photo-card">
+                <div class="photo-frame">
+                  <img
+                    src="img/4_agachadito.png"
+                    alt="Néstor agachadito de chico"
+                    class="pos-top"
+                    loading="lazy"
+                  />
+                </div>
+              </figure>
+              <figure class="photo-card">
+                <div class="photo-frame">
+                  <img
+                    src="img/5_gorro_celeste.png"
+                    alt="Néstor con gorro celeste"
+                    class="pos-top"
+                    loading="lazy"
+                  />
+                </div>
+              </figure>
+              <figure class="photo-card">
+                <div class="photo-frame">
+                  <img
+                    src="img/6_gorro_blanco.png"
+                    alt="Néstor con gorro blanco"
+                    class="pos-center"
+                    loading="lazy"
+                  />
+                </div>
+              </figure>
+              <figure class="photo-card">
+                <div class="photo-frame">
+                  <img
+                    src="img/3_camiseta.png"
+                    alt="Néstor con la camiseta de Boca"
+                    class="pos-top"
+                    loading="lazy"
+                  />
+                </div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="rsvp-section" aria-labelledby="rsvp-title">
+            <div class="rsvp-box">
+              <h2 class="rsvp-title" id="rsvp-title">
+                &iquest;Te sum&aacute;s al equipo?
+              </h2>
+              <p class="rsvp-text">
+                Confirm&aacute; tu asistencia para reservar tu lugar en la
+                tribuna.
+              </p>
+              <p class="rsvp-important">
+                <strong>Importante:</strong> llevar bebidas y traje de baño.
+              </p>
+              <a
+                class="btn-rsvp"
+                id="rsvp-btn"
+                href="https://wa.me/5493794010384?text=Hola!%20Confirmo%20mi%20asistencia%20al%20cumple"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="btn-icon" aria-hidden="true">&#128241;</span>
+                <span>Confirmar asistencia</span>
+              </a>
+              <p class="rsvp-note">
+                Se abre WhatsApp con un mensaje listo para enviar.
+              </p>
+            </div>
+          </section>
+
+          <footer class="ticket-footer">
+            <div class="footer-left">
+              <p class="footer-dress">
+                Dress code: azul y oro &#128153;&#128155;
+              </p>
+            </div>
+            <div class="footer-right">
+              <p>Entrada personal &bull; No transferible &bull; #Nestor18</p>
+            </div>
+          </footer>
+
+          <div class="gallery-grid"></div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
